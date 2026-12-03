@@ -56,7 +56,7 @@ void loop() {
         lastHeartbeat = millis();
     }
 
-    // Ηuman presence update
+    // Human presence update
     publishPresence(radarIsHumanPresent());
 
     // Feed watchdog so it doesnt reset the system

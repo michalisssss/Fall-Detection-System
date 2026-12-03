@@ -167,7 +167,7 @@ def handle_presence_event(event):
         status = "absent"
     print(f"[PRESENCE] {room}: {status}")
 
-    # Log room pressence
+    # Log room presence
     log_event(room = room, event_type = "presence")
 
 # Logs radar failure
@@ -231,7 +231,7 @@ def handle_telegram_query(text, chat_id = None):
                 send_telegram_message(r["summary"], chat_id = chat_id)
                 return # Exit the function after sending the summary
 
-        # Fallback in case needle supressed summary tool
+        # Fallback in case needle suppressed summary tool
         if isinstance(result, dict) and result.get("suppressed_calls"):
             for call in result["suppressed_calls"]:
                 if call["name"] == "summarize_activity":
