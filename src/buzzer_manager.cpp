@@ -12,9 +12,6 @@ void buzzerInit() {
     // Buzzer pin
     pinMode(BUZZER_PIN, OUTPUT);
     digitalWrite(BUZZER_PIN, LOW);
-
-    // Stop button with internal pull-up (pressed = LOW, released = HIGH)
-    pinMode(BUZZER_STOP_BTN, INPUT_PULLUP);
 }
 
 // Start a non-blocking beep
@@ -39,11 +36,5 @@ void buzzerUpdate() {
     if (millis() - beepStartTime >= beepDuration) {
         buzzerOff();
         return;
-    }
-
-    // Buzzer off by button
-    if (digitalRead(BUZZER_STOP_BTN) == LOW) {
-        buzzerOff();
-        Serial.println("[buzzer] Stopped by user button");
     }
 }

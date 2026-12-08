@@ -47,7 +47,7 @@ void loop() {
     // LED update depending human pressence and fall state
     ledUpdate(radarIsHumanPresent(), radarIsFallConfirmed());
 
-    // Buzzer handling either by button press or timeout
+    // Buzzer handling by timeout
     buzzerUpdate();
 
     // Periodic device heartbeat

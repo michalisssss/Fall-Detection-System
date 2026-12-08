@@ -10,13 +10,12 @@
 
 // Buzzer configuration
 #define BUZZER_PIN 0 // GPIO 0 (Grove port)
-#define BUZZER_STOP_BTN 9       // XIAO ESP32-C6 boot button
 #define BUZZER_FALL_DURATION_MS 5000   // 5 seconds beep on fall
 #define BUZZER_REPEAT_MS 30000  // 30 seconds between repeated beeps
 
 // WiFi configuration
-#define WIFI_SSID "hotspots"          // hotspot/router SSID
-#define WIFI_PASSWORD "passwordss"    // hotspot/router pass 
+#define WIFI_SSID "WIFI_SSID"         // hotspot/router SSID
+#define WIFI_PASSWORD "WIFI_PASSWORD" // hotspot/router pass 
 #define WIFI_CONNECT_TIMEOUT_MS 30000 // 30 seconds for initial connection
 #define WIFI_RETRY_INTERVAL_MS 60000  // Retry connecting every 60 seconds
 
@@ -25,7 +24,7 @@
 
 // MQTT configuration
 #define MQTT_USER "fall_node"
-#define MQTT_PASS "mqtt_password"
+#define MQTT_PASS "MQTT_PASSWORD"
 #define MQTT_CLIENT_ID "xiao-" ROOM_NAME // Unique client ID per device (1 device per room)
 #define MQTT_PORT 1883
 #define MQTT_BROKER "X.X.X.X" // Raspberry PI IP
