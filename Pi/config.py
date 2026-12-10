@@ -8,7 +8,7 @@ MQTT_USER = "fall_hub"
 MQTT_PASS = "MQTT_PASSWORD"
 
 # Must match ROOM_NAME in ESP32's config.h (case-sensitive)
-EXPECTED_ROOMS = ["bathroom", "kitchen", "living_room", "bedroom"]
+EXPECTED_ROOMS = ["living_room"]
 
 # 2 minutes without heartbeat = node down
 HEARTBEAT_TIMEOUT_SEC = 120  

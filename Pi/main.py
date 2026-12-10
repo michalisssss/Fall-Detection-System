@@ -79,6 +79,11 @@ def handle_fall_event(event):
     human = event.get("human", True)
     timestamp = event.get("timestamp", "unknown")
 
+    # Ignore false triggers emitted right as the person leaves the room (human=False)
+    if not human:
+        print(f"[IGNORED] Fall event in {room} ignored because human=False (person left room).")
+        return
+    
     # Starting escalation timer
     fall_start_times[room or "unknown"] = datetime.now()
     fall_timer.start()
@@ -193,11 +198,26 @@ def handle_telegram_query(text, chat_id = None):
             help_text = (
                 "I can answer questions about the person's activity.\n\n"
                 "Try one of these:\n"
-                "- What happened today?\n"
-                "- Summary for last hour?\n"
-                "- Give me a summary for last week\n\n"
-                "Or just type a question in English.")
+                "- What happened in the last 3 hours?\n"
+                "- Summary for the last 7 days\n"
+                "- How many falls in the last 1 month?\n\n"
+                "Commands:\n"
+                "/status - Check system status\n"
+                "/ack - Acknowledge alert and cancel escalation")
             send_telegram_message(help_text, chat_id = chat_id)
+        elif text == "/status":
+            active = ", ".join(fall_start_times.keys()) if fall_start_times else "None"
+            if last_presence:
+                presence_lines = []
+                for room, present in last_presence.items():
+                    if present:
+                        presence_lines.append(f"- {room}: present")
+                    else:
+                        presence_lines.append(f"- {room}: absent")
+                presence_str = "\n".join(presence_lines)
+            else:
+                presence_str = "No presence data yet"
+            send_telegram_message(f"System status: Online\nActive falls: {active}\nRoom presence:\n{presence_str}", chat_id = chat_id)
         elif text == "/ack": # Acknowledge the fall alert and cancel escalation
             fall_timer.cancel()
             send_telegram_message("Escalation cancelled. Caregiver acknowledged the alert.", chat_id = chat_id)
@@ -260,9 +280,12 @@ def main():
     def on_node_recovered(room):
         send_telegram_message(f"The fall detection node in the {room} is back online.")
 
-    def on_status(room, payload):   # Last Will message from the broker
-        if payload.get("status") == "offline":
-            send_telegram_message(f"Warning: the fall detection node in the {room} disconnected unexpectedly.")
+    def on_status(room, payload=None):   # Last Will message from the broker
+        if payload is None and isinstance(room, dict):
+            payload = room
+            room = payload.get("room", "unknown")
+        status = payload.get("status", "unknown") if isinstance(payload, dict) else str(payload)
+        print(f"[STATUS] {room}: {status}")
     
     # Start Telegram polling in a background daemon thread for user messages
     start_telegram_polling(handle_telegram_query)
