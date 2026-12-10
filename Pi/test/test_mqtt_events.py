@@ -53,7 +53,7 @@ publish(f"home/fall-detection/{ROOM}/events", {"event": "radar_failure", "room":
 publish(f"home/fall-detection/{ROOM}/heartbeat", {"device_id": f"xiao-{ROOM}", "status": "alive"}, "HEARTBEAT")
 
 # 6. Last Will (simulate ESP32 crash)
-# Expected -> Telegram alert "Node disconnected from MQTT"
+# Expected -> Status offline logged on console
 publish(f"home/fall-detection/{ROOM}/status", {"status": "offline"}, "LAST WILL")
 
 time.sleep(1)
