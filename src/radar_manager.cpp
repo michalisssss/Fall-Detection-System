@@ -38,8 +38,15 @@ static bool lastHuman = false;         // last known human presence
 
 // Initialization
 void radarInit() {
-    mmWave.setInstallationHeight(RADAR_HEIGHT_M);
+    // Initialize UART0 for the MR60FDA2 radar
+    mmWaveSerial.begin(115200);
+    mmWave.begin(&mmWaveSerial);
+    delay(200); // Give radar module time to accept configuration commands
     
+    // Configure physical installation height (2.7m)
+    mmWave.setInstallationHeight(RADAR_HEIGHT_M);
+    delay(50);
+
     // Open namespace fall
     if (!prefs.begin("fall", false)) { // false -> not read-only (read and write allowed)
         Serial.println("WARNING: NVS init failed, using defaults");
@@ -57,10 +64,7 @@ void radarInit() {
     }
     fallEscalated = false;
 
-    // Initialize UART for the radar
-    mmWaveSerial.begin(115200);
-    mmWave.begin(&mmWaveSerial);
-    Serial.println("MR60FDA2 ready");
+    Serial.println("MR60FDA2 ready (height=" + String(RADAR_HEIGHT_M) + "m, threshold=0.35m)");
 
     // Reset frame timer - give the radar time to boot before the watchdog fires
     lastRadarFrameTime = millis();

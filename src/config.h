@@ -15,7 +15,7 @@
 
 // WiFi configuration
 #define WIFI_SSID "WIFI_SSID"         // hotspot/router SSID
-#define WIFI_PASSWORD "WIFI_PASSWORD" // hotspot/router pass 
+#define WIFI_PASSWORD "WIFI_PASSWORD" // hotspot/router pass
 #define WIFI_CONNECT_TIMEOUT_MS 30000 // 30 seconds for initial connection
 #define WIFI_RETRY_INTERVAL_MS 60000  // Retry connecting every 60 seconds
 
@@ -36,7 +36,7 @@
 
 // Timing intervals (in milliseconds)
 #define HEARTBEAT_INTERVAL 30000 // 30 seconds between heartbeats
-#define FALL_CONFIRM_MS 3000     // 3 seconds to confirm fall
+#define FALL_CONFIRM_MS 5000     // 5 seconds to confirm fall
 #define FALL_CLEAR_MS 2000       // 2 seconds to confirm recovery
 #define FALL_ESCALATE_MS 180000  // 3 minutes without recovery -> escalate
 #define RADAR_TIMEOUT_MS 10000   // 10 seconds without frames -> radar failure

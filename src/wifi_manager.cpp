@@ -14,12 +14,13 @@ void connectWiFi() {
 
     // Attempt to connect
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+    WiFi.setTxPower(WIFI_POWER_15dBm); // Optimal TX power for XIAO ESP32C6 stability
 
     // Wait until connected OR timeout
     unsigned long start = millis();
     while (WiFi.status() != WL_CONNECTED) {
         if (millis() - start > WIFI_CONNECT_TIMEOUT_MS) {
-            Serial.println("WiFi connection timeout");
+            Serial.printf("\nWiFi connection timeout. Status: %d\n", WiFi.status());
             return;
         }
         delay(500);
@@ -37,6 +38,7 @@ void ensureWiFiConnected() {
             Serial.println("WiFi lost, reconnecting...");
             WiFi.mode(WIFI_STA);
             WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+            WiFi.setTxPower(WIFI_POWER_15dBm);
             lastWiFiAttempt = millis();
         }
     }
