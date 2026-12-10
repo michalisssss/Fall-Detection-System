@@ -44,7 +44,7 @@ void loop() {
     // Radar watchdog - radar failure check
     radarCheckTimeout();
 
-    // LED update depending human pressence and fall state
+    // LED update depending human presence and fall state
     ledUpdate(radarIsHumanPresent(), radarIsFallConfirmed());
 
     // Buzzer handling by timeout
