@@ -297,10 +297,8 @@ def main():
     def on_node_recovered(room):
         send_telegram_message(f"The fall detection node in the {room} is back online.")
 
-    def on_status(room, payload=None):   # Last Will message from the broker
-        if payload is None and isinstance(room, dict):
-            payload = room
-            room = payload.get("room", "unknown")
+    def on_status(payload):   # Last Will message from the broker
+        room = payload.get("room", "unknown") if isinstance(payload, dict) else "unknown"
         status = payload.get("status", "unknown") if isinstance(payload, dict) else str(payload)
         print(f"[STATUS] {room}: {status}")
     
