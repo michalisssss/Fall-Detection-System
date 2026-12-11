@@ -594,7 +594,7 @@
         <mxCell id="vine2mb2LjVEHMY4Ic52-8" edge="1" parent="1" source="CzY5QELFmTYgtIkR9ANm-59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="CzY5QELFmTYgtIkR9ANm-28">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="CzY5QELFmTYgtIkR9ANm-59" parent="1" style="html=1;dashed=0;whiteSpace=wrap;fontSize=10;fillColor=#eeeeee;strokeColor=#36393d;" value="Send Offline Alert" vertex="1">
+        <mxCell id="CzY5QELFmTYgtIkR9ANm-59" parent="1" style="html=1;dashed=0;whiteSpace=wrap;fontSize=10;fillColor=#eeeeee;strokeColor=#36393d;" value="Log Status" vertex="1">
           <mxGeometry height="50" width="100" x="524" y="385" as="geometry" />
         </mxCell>
         <mxCell id="CzY5QELFmTYgtIkR9ANm-80" edge="1" parent="1" source="CzY5QELFmTYgtIkR9ANm-78" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;fontSize=10;fillColor=#eeeeee;strokeColor=#36393d;" target="CzY5QELFmTYgtIkR9ANm-79">
