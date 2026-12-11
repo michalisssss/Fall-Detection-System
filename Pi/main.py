@@ -8,45 +8,62 @@ from agents import event_agent, query_agent, build_fall_query, build_activity_pr
 # Allowed chat IDs for user queries (caregivers)
 ALLOWED_CHAT_IDS = {int(TELEGRAM_CHAT_PRIMARY), int(TELEGRAM_CHAT_SECONDARY)}
 
-# Needle mutex
+# Prevent concurrent calls to Needle from MQTT and Telegram threads
 needle_lock = threading.Lock()
 
-# Class that tracks time since fall and escalates if no recovery
+# Class that tracks time since fall per room and escalates if no recovery
 class FallTimer:
     def __init__(self, delay_sec, callback):
         self.delay_sec = delay_sec  # delay before escalation
-        self.callback = callback    # function to be called when timer fires
-        self._timer = None          # holds threading.Timer object
+        self.callback = callback    # function to be called when timer fires (accepts room)
+        self._timers = {}           # holds threading.Timer objects per room
         self._lock = threading.Lock() # prevents race conditions between threads (mutex)
 
-    def start(self): # Cancel any existing timer and start a new one
+    def start(self, room): # Cancel any existing timer for this room and start a new one
         self._lock.acquire()   # mutex lock
         try:
-            self.cancel()
-            self._timer = threading.Timer(self.delay_sec, self._fire)
-            self._timer.daemon = True  # daemon threads are killed with main program
-            self._timer.start()
-            print(f"[timer] Escalation timer started ({self.delay_sec}s)")
+            self._cancel_locked(room)
+            timer = threading.Timer(self.delay_sec, self._fire, args=[room])
+            timer.daemon = True  # daemon threads are killed with main program
+            timer.start()
+            self._timers[room] = timer
+            print(f"[timer] Escalation timer started for {room} ({self.delay_sec}s)")
         finally:
             self._lock.release() # mutex unlock
 
-    def cancel(self): # Stop the timer if it is running
-        if self._timer is not None:
-            self._timer.cancel()
-            self._timer = None
-            print("[timer] Escalation timer cancelled")
+    def _cancel_locked(self, room): # Internal helper to stop a room's timer (expects lock held)
+        timer = self._timers.pop(room, None)
+        if timer is not None:
+            timer.cancel()
+            print(f"[timer] Escalation timer cancelled for {room}")
 
-    def _fire(self): # escalation trigger
-        print("[timer] Escalation delay elapsed")
-        self.callback()
+    def cancel(self, room=None): # Stop the timer for a specific room, or all rooms if None
+        self._lock.acquire()   # mutex lock
+        try:
+            if room is not None:
+                self._cancel_locked(room)
+            else:
+                for r in list(self._timers.keys()):
+                    self._cancel_locked(r)
+        finally:
+            self._lock.release() # mutex unlock
 
-# Escalation 
-def trigger_escalation():
+    def _fire(self, room): # escalation trigger
+        self._lock.acquire()
+        try:
+            self._timers.pop(room, None)
+        finally:
+            self._lock.release()
+        print(f"[timer] Escalation delay elapsed for {room}")
+        self.callback(room)
+
+# Escalation
+def trigger_escalation(room):
     minutes = ESCALATION_DELAY_SEC // 60 # // -> result is in int
     result = escalate_alert(previous_contact = PRIMARY_CONTACT_NAME, elapsed_minutes = minutes)
-    print(f"Escalation result: {result}")
+    print(f"Escalation result for {room}: {result}")
 
-# Single instance of timer used by all handlers
+# Single instance of timer manager used by all handlers
 fall_timer = FallTimer(ESCALATION_DELAY_SEC, trigger_escalation)
 
 # Check if Needle called the alert tool
@@ -86,7 +103,7 @@ def handle_fall_event(event):
     
     # Starting escalation timer
     fall_start_times[room or "unknown"] = datetime.now()
-    fall_timer.start()
+    fall_timer.start(room or "unknown")
     
     # If the room the event took place is unknown - alert anyway
     if (not room) or (room == "unknown"):
@@ -129,7 +146,7 @@ def handle_escalation_event(event):
     print(f"[ESCALATION] Room={room}, reason={reason}")
 
     # Cancel the Pi-side escalation timer - the ESP32 already escalated
-    fall_timer.cancel()
+    fall_timer.cancel(room)
 
     minutes = ESCALATION_DELAY_SEC // 60
     escalate_alert(previous_contact = PRIMARY_CONTACT_NAME, elapsed_minutes = minutes)
@@ -139,8 +156,8 @@ def handle_recovery_event(event):
     room = event.get("room", "unknown")
     print(f"\nRecovery detected in {room}")
 
-    # Cancel escalation timer
-    fall_timer.cancel()
+    # Cancel escalation timer for this room
+    fall_timer.cancel(room)
 
     # Inform of recovery and log
     start_time = fall_start_times.pop(room, None)
