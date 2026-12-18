@@ -1,10 +1,10 @@
 <mxfile host="app.diagrams.net" pages="5">
   <diagram name="Page-1" id="pSkz1_JOA1wkNzNvuab_">
-    <mxGraphModel grid="1" page="1" gridSize="11" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1414" dy="757" grid="1" gridSize="11" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="T8Pcg_o4TbloOGLH39_C-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;strokeColor=#666666;fontColor=#333333;" value="Buzzer &amp;amp; LED" vertex="1">
+        <mxCell id="T8Pcg_o4TbloOGLH39_C-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;strokeColor=#666666;fontColor=#333333;" value="Buzzer" vertex="1">
           <mxGeometry height="60" width="120" x="223" y="560" as="geometry" />
         </mxCell>
         <mxCell id="T8Pcg_o4TbloOGLH39_C-26" edge="1" parent="1" source="T8Pcg_o4TbloOGLH39_C-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;fillColor=#f5f5f5;fontSize=11;strokeColor=#666666;" target="T8Pcg_o4TbloOGLH39_C-22">
