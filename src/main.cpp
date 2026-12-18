@@ -3,7 +3,6 @@
 #include "wifi_manager.h"
 #include "mqtt_manager.h"
 #include "radar_manager.h"
-#include "led_manager.h"
 #include "watchdog_manager.h"
 #include "buzzer_manager.h"
 
@@ -15,7 +14,6 @@ void setup() {
 
     // Initialize hardware
     buzzerInit();
-    ledInit();
     radarInit();
 
     // Connect to network
@@ -43,9 +41,6 @@ void loop() {
 
     // Radar watchdog - radar failure check
     radarCheckTimeout();
-
-    // LED update depending human presence and fall state
-    ledUpdate(radarIsHumanPresent(), radarIsFallConfirmed());
 
     // Buzzer handling by timeout
     buzzerUpdate();

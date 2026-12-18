@@ -171,7 +171,7 @@ void radarCheckTimeout() {
 }
 
 // Radar getters
-bool radarIsFallConfirmed() { // LED turns on at local confirmation - not only after delivery
+bool radarIsFallConfirmed() {
     return lastFallState || fallAlarmStarted;
 }
 

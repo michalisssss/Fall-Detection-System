@@ -18,13 +18,13 @@ PRIMARY_CONTACT_NAME = "child"
 SECONDARY_CONTACT_NAME = "family"
 
 # Telegram bot configuration
-TELEGRAM_BOT_TOKEN = ""
+TELEGRAM_BOT_TOKEN = "8254400683:AAEvVhYp4R7X9Rytm1x53MuOZA7L16XJlGo"
 
 # Primary contact receives the first alert
-TELEGRAM_CHAT_PRIMARY = ""
+TELEGRAM_CHAT_PRIMARY = "8728165971"
 
 # Secondary contact (group chat) receives escalation alert
-TELEGRAM_CHAT_SECONDARY = ""
+TELEGRAM_CHAT_SECONDARY = "-5546381841"
 
 # Escalation delay (15 seconds more than the ESP32 escalation timeout so there is no double escalation)
 ESCALATION_DELAY_SEC = 195 # 3 minutes and 15 seconds
