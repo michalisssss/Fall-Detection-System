@@ -7,7 +7,7 @@ static unsigned long beepStartTime = 0;
 static unsigned long beepDuration = 0;
 static bool beeping = false;
 
-// Initialize the buzzer pin and the stop button
+// Initialize the buzzer pin
 void buzzerInit() {
     // Buzzer pin
     pinMode(BUZZER_PIN, OUTPUT);
