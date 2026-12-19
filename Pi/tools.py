@@ -43,7 +43,7 @@ def append_log(record: dict):
             f.close()
 
 # Read all log records with a timestamp >= the given cutoff and return them
-def read_log_since(since: datetime):
+def read_log_since(since: datetime, until: datetime = None):
     f = None
     records = []
     try:
@@ -62,7 +62,8 @@ def read_log_since(since: datetime):
                 ts = datetime.strptime(record.get("time", ""), "%Y-%m-%d %H:%M:%S")
 
                 # Keep only records newer than the cutoff
-                if ts >= since: records.append(record)
+                if ts >= since and (until is None or ts < until):
+                    records.append(record)
 
             # Ignore lines that don't parse as JSON
             except Exception: 
@@ -138,7 +139,7 @@ def escalate_alert(previous_contact: str, elapsed_minutes: int):
 
 
 @needle.tool(triggers=["summary", "activity", "today", "yesterday", "last"])
-def summarize_activity(amount: int, unit: str):
+def summarize_activity(amount: int, unit: str, period: str = None):
     """Summarize the person's activity for a given time period.
 
     Use this tool whenever the caregiver asks what happened recently.
@@ -156,19 +157,35 @@ def summarize_activity(amount: int, unit: str):
 
     # Calculate the cutoff time dynamically based on the input
     now = datetime.now()
-    if unit == "hours":
-        since = now - timedelta(hours = amount)
-    elif unit == "days":
-        since = now - timedelta(days = amount)
-    elif unit == "weeks":
-        since = now - timedelta(weeks = amount)
-    elif unit == "months":
-        since = now - timedelta(days = amount * 30)
-    else: # Fallback
-        since = now - timedelta(hours = 1) 
+    until = None
+    if period == "today":
+        since = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        time_label = "today"
+    elif period == "yesterday":
+        since = (now - timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+        until = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        time_label = "yesterday"
+    else:
+        if unit == "hours":
+            since = now - timedelta(hours = amount)
+        elif unit == "days":
+            since = now - timedelta(days = amount)
+        elif unit == "weeks":
+            since = now - timedelta(weeks = amount)
+        elif unit == "months":
+            since = now - timedelta(days = amount * 30)
+        else: # Fallback
+            since = now - timedelta(hours = 1) 
+
+        # Human-readable summary
+        if amount == 1:
+            unit_label = unit[:-1] # removes the plural "s" (e.g., hours -> hour)
+        else:
+            unit_label = unit
+        time_label = f"last {amount} {unit_label}"
 
     # Load all log records after that cutoff
-    records = read_log_since(since)
+    records = read_log_since(since, until)
 
     # Count events by type
     fall_count = 0
@@ -184,13 +201,6 @@ def summarize_activity(amount: int, unit: str):
         elif event == "radar_failure":
             radar_failure_count += 1
 
-    # Human-readable summary
-    if amount == 1:
-        unit_label = unit[:-1] # removes the plural "s" (e.g., hours -> hour)
-    else:
-        unit_label = unit
-    time_label = f"last {amount} {unit_label}"
-    
     summary = (f"Activity summary for {time_label}: \n{fall_count} falls, \n{presence_count} presence changes, \n{radar_failure_count} radar failures.")
 
     print(f"[summary] {summary}")

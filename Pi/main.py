@@ -208,7 +208,10 @@ def handle_telegram_query(text, chat_id = None):
     if chat_id is None or int(chat_id) not in ALLOWED_CHAT_IDS:
         print(f"[telegram] Ignored message from unauthorized chat {chat_id}")
         return
-    
+
+    # Disregard whitespaces and convert to lowercase
+    text = text.strip().lower() 
+
     # Handle bot commands (start with "/")
     if text.startswith("/"):
         if text == "/help": # Provide help text
@@ -240,7 +243,15 @@ def handle_telegram_query(text, chat_id = None):
             send_telegram_message("Escalation cancelled. Caregiver acknowledged the alert.", chat_id = chat_id)
         return
 
-    text = text.strip() # disregard whitespaces
+    # Deterministic calendar-day handling for "yesterday" / "today"
+    if "yesterday" in text:
+        summary = summarize_activity(1, "days", period="yesterday")
+        send_telegram_message(summary["summary"], chat_id=chat_id)
+        return
+    elif "today" in text:
+        summary = summarize_activity(1, "days", period="today")
+        send_telegram_message(summary["summary"], chat_id=chat_id)
+        return
 
     # Send question to needle - it will understand and call summarize_activity
     try:
