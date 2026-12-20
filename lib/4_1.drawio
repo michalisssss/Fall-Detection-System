@@ -71,7 +71,7 @@
             <mxPoint x="21" y="9" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="uBUIWA4o2ByeY4P-Ivxo-10" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Sensor Node (Room)" vertex="1">
+        <mxCell id="uBUIWA4o2ByeY4P-Ivxo-10" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Detection Node (Room)" vertex="1">
           <mxGeometry height="158" width="300" x="43" y="363" as="geometry" />
         </mxCell>
         <mxCell id="uBUIWA4o2ByeY4P-Ivxo-15" edge="1" parent="uBUIWA4o2ByeY4P-Ivxo-10" source="uBUIWA4o2ByeY4P-Ivxo-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;fillColor=#f5f5f5;strokeColor=#666666;" target="uBUIWA4o2ByeY4P-Ivxo-17">
